@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine Surprise ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+        /* Floating hearts */
+        
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.9;
+        }
+        
+        @keyframes floatUp {
+            from {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-110vh) scale(1.6);
+                opacity: 0;
+            }
+        }
+        /* Card */
+        
+        .card {
+            position: relative;
+            background: white;
+            padding: 40px 50px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            animation: pop 0.8s ease;
+        }
+        
+        @keyframes pop {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        /* Buttons */
+        
+        button {
+            padding: 14px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 12px;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: scale(1.1);
+        }
+        
+        #yes {
+            background: #ff3366;
+            color: white;
+        }
+        
+        #no {
+            background: #ddd;
+            position: absolute;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card" id="card">
+        <h1>Will you be my Valentine? 💕</h1>
+        <button id="yes">Yes 😍</button>
+        <button id="no">No 🙈</button>
+    </div>
+
+    <!-- 🔊 AUDIO -->
+    <audio id="loveAudio" src="assets/love.mp3.mp3"></audio>
+
+    <script>
+        /* Floating hearts */
+        const hearts = ["❤️", "💖", "💘", "💗"];
+        setInterval(() => {
+            const h = document.createElement("div");
+            h.className = "heart";
+            h.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.fontSize = (18 + Math.random() * 25) + "px";
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 6000);
+        }, 300);
+
+        /* No button escape */
+        const noBtn = document.getElementById("no");
+        const card = document.getElementById("card");
+
+        function moveNo() {
+            const maxX = card.clientWidth - noBtn.offsetWidth;
+            const maxY = card.clientHeight - noBtn.offsetHeight;
+            noBtn.style.left = Math.random() * maxX + "px";
+            noBtn.style.top = Math.random() * maxY + "px";
+        }
+
+        noBtn.addEventListener("mouseover", moveNo);
+        noBtn.addEventListener("click", moveNo);
+
+        /* ✅ YES button → AUDIO PLAY */
+        const audio = document.getElementById("loveAudio");
+
+        document.getElementById("yes").addEventListener("click", () => {
+            const name = prompt("Enter your name 💖");
+            if (!name) return;
+
+            audio.currentTime = 0;
+            audio.play();
+
+            card.innerHTML = `
+    <h1>I Love You Secretly❤️</h1>
+    <h2 style="color:#ff3366">${name} 💕</h2>
+    <h3>By Jassss uhh..💖🤭</h3>
+    <p>Listen to this while you smile 😊</p>
+  `;
+        });
+    </script>
+
+</body>
+
+</html>
